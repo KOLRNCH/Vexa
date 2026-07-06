@@ -57,10 +57,6 @@ npm run build:all     # Both
 - ffmpeg (via fluent-ffmpeg)
 - HTML/CSS/JS
 
-## Support
-
-Email: kolsupportit@gmail.com
-
 ## License
 
 MIT
