@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vexa</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="splash-overlay" id="splash">
+    <div class="splash-content">
+      <div class="splash-letter" id="splashV">V</div>
+      <div class="splash-letter" id="splashE">e</div>
+      <div class="splash-letter" id="splashX">x</div>
+      <div class="splash-letter" id="splashA">a</div>
+    </div>
+  </div>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <img class="logo-img" src="../assets/icon.png" alt="Vexa" id="appLogo">
+        <div>
+          <span class="app-title">Vexa</span>
+          <span class="app-version">v1.0</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" id="themeToggle" title="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+        <button class="header-btn lang-label active-lang" id="langToggle" title="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="compress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-i18n="nav.compress">Enhance</span>
+        </button>
+        <button class="nav-tab" data-tab="uniquify">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+          </svg>
+          <span data-i18n="nav.uniquify">Uniquify</span>
+        </button>
+        <button class="nav-tab" data-tab="split">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+          <span data-i18n="nav.split">Audio</span>
+        </button>
+        <button class="nav-tab" data-tab="trim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4"/>
+            <line x1="19" y1="5" x2="19" y2="19"/>
+          </svg>
+          <span data-i18n="nav.trim">Trim</span>
+        </button>
+        <button class="nav-tab" data-tab="convert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+          <span data-i18n="nav.convert">Convert</span>
+        </button>
+        <button class="nav-tab" data-tab="merge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+          </svg>
+          <span data-i18n="nav.merge">Merge</span>
+        </button>
+        <button class="nav-tab" data-tab="donate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span data-i18n="nav.donate">Support</span>
+        </button>
+      </nav>
+
+      <div class="content-panels">
+        <div id="compress" class="panel active">
+          <h2 class="panel-title" data-i18n="compress.title">Compress & Enhance</h2>
+          <p class="panel-desc" data-i18n="compress.desc">Compress video or enhance quality 2x/4x</p>
+          <div class="form-group">
+            <label class="form-label" data-i18n="compress.select">Select Video</label>
+            <div id="compress-file-row" class="file-row">
+              <input type="text" id="compress-file" readonly placeholder="No file selected">
+              <button class="btn btn-secondary" onclick="selectFile('compress-file', 'selectVideoFile')" data-i18n="common.browse">Browse</button>
+            </div>
+            <label class="agg-check" style="margin-top:8px;">
+              <input type="checkbox" id="compress-batch-mode" onchange="toggleCompressBatch()">
+              <span data-i18n="compress.batchMode">Process entire folder</span>
+            </label>
+            <div id="compress-batch-folder" class="file-row" style="margin-top:8px;display:none;">
+              <input type="text" id="compress-folder" readonly placeholder="Select input folder">
+              <button class="btn btn-secondary" onclick="selectCompressFolder()" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="compress.mode">Mode</label>
+            <select id="compress-mode">
+              <option value="compress-max" data-i18n="compress.modeCompressMax">Compress (max quality)</option>
+              <option value="compress-strong" data-i18n="compress.modeCompressStrong">Compress (smaller size)</option>
+              <option value="enhance-2x" data-i18n="compress.modeEnhance2x">Enhance quality 2x</option>
+              <option value="enhance-4x" data-i18n="compress.modeEnhance4x">Enhance quality 4x</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+            <select id="compress-resolution">
+              <option value="original" selected data-i18n="common.resOriginal">Original</option>
+              <option value="2160p">4K (2160p)</option>
+              <option value="1440p">1440p</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+              <option value="480p">480p</option>
+              <option value="360p">360p</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.output">Output Directory</label>
+            <div class="file-row">
+              <input type="text" id="compress-output" readonly placeholder="Select output folder">
+              <button class="btn btn-secondary" onclick="selectOutput('compress-output')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="compressVideo()" data-i18n="compress.btn">Process</button>
+        </div>
+
+        <div id="uniquify" class="panel">
+          <h2 class="panel-title" data-i18n="uniquify.title">Uniquify Video</h2>
+          <p class="panel-desc" data-i18n="uniquify.desc">Generate multiple unique versions from a single video</p>
+          <div class="form-group">
+            <label class="form-label" data-i18n="uniquify.select">Select Video</label>
+            <div class="file-row">
+              <input type="text" id="uniquify-file" readonly placeholder="No file selected">
+              <button class="btn btn-secondary" onclick="selectFile('uniquify-file', 'selectVideoFile')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="uniquify.count">Number of copies (1-25)</label>
+            <input type="number" id="uniquify-count" min="1" max="9999" value="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="uniquify.mode">Mode</label>
+            <select id="uniquify-mode" onchange="toggleUniquifyMode()">
+              <option value="standard" data-i18n="uniquify.modeStandard">Standard</option>
+              <option value="aggressive" data-i18n="uniquify.modeAggressive">Aggressive</option>
+            </select>
+          </div>
+          <div id="uniquify-aggressive-options" class="aggressive-options" style="display:none;">
+            <div class="agg-section">
+              <div class="agg-section-title" data-i18n="uniquify.colorSettings">Color Settings</div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.colorMode">Color Mode</label>
+                <select id="uniquify-color-mode">
+                  <option value="subtle" data-i18n="uniquify.colorSubtle">Subtle (barely noticeable)</option>
+                  <option value="harmonious" data-i18n="uniquify.colorHarmonious">Harmonious (color wheel)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="agg-section">
+              <div class="agg-section-title" data-i18n="uniquify.imageOverlay">Image / Video / GIF Overlay</div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.overlay">Overlay File</label>
+                <div class="file-row">
+                  <input type="text" id="uniquify-overlay" readonly placeholder="No file selected (image, video or GIF)">
+                  <button class="btn btn-secondary" onclick="selectOverlayImage()" data-i18n="common.browse">Browse</button>
+                  <button class="btn btn-secondary btn-clear" onclick="clearOverlayImage()" data-i18n="uniquify.clearImage" title="Clear">&#10005;</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.overlaySize">Overlay Size (% of video width)</label>
+                <div class="slider-row">
+                  <input type="range" id="uniquify-overlay-size" class="range-slider" min="3" max="50" value="15">
+                  <span class="slider-value" id="uniquify-overlay-size-val">15%</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.overlayPosition">Position</label>
+                <div class="position-grid">
+                  <button type="button" class="pos-btn" data-pos="top-left">&#x2196;</button>
+                  <button type="button" class="pos-btn" data-pos="top-center">&#x2191;</button>
+                  <button type="button" class="pos-btn" data-pos="top-right">&#x2197;</button>
+                  <button type="button" class="pos-btn" data-pos="center-left">&#x2190;</button>
+                  <button type="button" class="pos-btn active-pos" data-pos="center">&#x2022;</button>
+                  <button type="button" class="pos-btn" data-pos="center-right">&#x2192;</button>
+                  <button type="button" class="pos-btn" data-pos="bottom-left">&#x2199;</button>
+                  <button type="button" class="pos-btn" data-pos="bottom-center">&#x2193;</button>
+                  <button type="button" class="pos-btn" data-pos="bottom-right">&#x2198;</button>
+                </div>
+                <input type="hidden" id="uniquify-overlay-position" value="center">
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.overlayAspect">Video Aspect Ratio</label>
+                <select id="uniquify-overlay-aspect">
+                  <option value="auto" data-i18n="uniquify.aspectAuto">Auto (detect)</option>
+                  <option value="1:1">1:1</option>
+                  <option value="16:9">16:9</option>
+                  <option value="4:3">4:3</option>
+                  <option value="9:16">9:16</option>
+                  <option value="3:4">3:4</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.overlayTransparency">Transparency (0-100%)</label>
+                <div class="slider-row">
+                  <input type="range" id="uniquify-overlay-transparency" class="range-slider" min="0" max="100" value="100">
+                  <span class="slider-value" id="uniquify-overlay-transparency-val">100%</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" data-i18n="uniquify.overlayDisplay">Display</label>
+                <select id="uniquify-overlay-periodicity">
+                  <option value="always" data-i18n="uniquify.displayAlways">Always</option>
+                  <option value="periodic" data-i18n="uniquify.displayPeriodic">Periodic</option>
+                </select>
+              </div>
+              <div id="uniquify-periodic-options" class="periodic-options" style="display:none;">
+                <div class="timecode-row">
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="uniquify.interval">Show every (sec)</label>
+                    <input type="number" id="uniquify-overlay-interval" min="1" max="3600" value="10">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" data-i18n="uniquify.duration">Duration (sec)</label>
+                    <input type="number" id="uniquify-overlay-duration" min="1" max="300" value="5">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-chroma-key-enabled">
+                  <span>Удаление фона (Chroma Key)</span>
+                </label>
+              </div>
+              <div id="uniquify-chroma-key-options" class="chroma-key-options" style="display:none;">
+                <div class="form-group">
+                  <label class="form-label">Цвет фона для удаления</label>
+                  <div class="chroma-key-color-row">
+                    <input type="color" id="uniquify-chroma-key-color" value="#00ff00">
+                    <span class="chroma-key-color-label" id="uniquify-chroma-key-color-label">#00FF00 (зелёный)</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Степень удаления (чувствительность)</label>
+                  <div class="slider-row">
+                    <input type="range" id="uniquify-chroma-key-similarity" class="range-slider" min="0.01" max="1.0" step="0.01" value="0.10">
+                    <span class="slider-value" id="uniquify-chroma-key-similarity-val">0.10</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Размытие границ (сглаживание)</label>
+                  <div class="slider-row">
+                    <input type="range" id="uniquify-chroma-key-blend" class="range-slider" min="0.0" max="1.0" step="0.01" value="0.00">
+                    <span class="slider-value" id="uniquify-chroma-key-blend-val">0.00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="agg-section">
+              <div class="agg-section-title" data-i18n="uniquify.otherSettings">Other Settings</div>
+              <div class="agg-row">
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-resample" checked>
+                  <span data-i18n="uniquify.optResample">Resample resolution</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-crop" checked>
+                  <span data-i18n="uniquify.optCrop">Random crop + scale</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-speed" checked>
+                  <span data-i18n="uniquify.optSpeed">Speed variation</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-fps" checked>
+                  <span data-i18n="uniquify.optFps">FPS change</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-noise" checked>
+                  <span data-i18n="uniquify.optNoise">Noise/grain</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-metadata" checked>
+                  <span data-i18n="uniquify.optMetadata">Strip metadata</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-shake">
+                  <span data-i18n="uniquify.optShake">Shake</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-blur">
+                  <span data-i18n="uniquify.optBlur">Blur / Sharpen</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-rotate">
+                  <span data-i18n="uniquify.optRotate">Micro-rotation</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-hflip">
+                  <span data-i18n="uniquify.optHflip">Mirror flip</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-letterbox">
+                  <span data-i18n="uniquify.optLetterbox">Letterbox border</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-pitch">
+                  <span data-i18n="uniquify.optPitch">Audio pitch shift</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-equalizer">
+                  <span data-i18n="uniquify.optEqualizer">Audio EQ</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-tmix">
+                  <span data-i18n="uniquify.optTmix">Frame blending</span>
+                </label>
+                <label class="agg-check">
+                  <input type="checkbox" id="uniquify-samplerate">
+                  <span data-i18n="uniquify.optSamplerate">Audio sample rate</span>
+                </label>
+              </div>
+              <div id="uniquify-shake-options" style="display:none;margin-top:10px;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" data-i18n="uniquify.shakeAmplitude">Shake amplitude (px)</label>
+                  <div class="slider-row">
+                    <input type="range" id="uniquify-shake-amount" class="range-slider" min="1" max="15" value="3">
+                    <span class="slider-value" id="uniquify-shake-amount-val">3px</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+            <select id="uniquify-resolution">
+              <option value="original" selected data-i18n="common.resOriginal">Original</option>
+              <option value="2160p">4K (2160p)</option>
+              <option value="1440p">1440p</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+              <option value="480p">480p</option>
+              <option value="360p">360p</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.output">Output Directory</label>
+            <div class="file-row">
+              <input type="text" id="uniquify-output" readonly placeholder="Select output folder">
+              <button class="btn btn-secondary" onclick="selectOutput('uniquify-output')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="uniquifyVideo()" data-i18n="uniquify.btn">Generate</button>
+        </div>
+
+        <div id="split" class="panel">
+          <h2 class="panel-title" data-i18n="split.title">Split & Audio</h2>
+          <p class="panel-desc" data-i18n="split.desc">Split tracks, add or replace audio in video</p>
+
+          <div class="agg-section">
+            <div class="agg-section-title" data-i18n="split.splitSection">Split Tracks</div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="compress.select">Select Video</label>
+              <div class="file-row">
+                <input type="text" id="split-file" readonly placeholder="No file selected">
+                <button class="btn btn-secondary" onclick="selectFile('split-file', 'selectVideoFile')" data-i18n="common.browse">Browse</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+              <select id="split-resolution">
+                <option value="original" selected data-i18n="common.resOriginal">Original</option>
+                <option value="2160p">4K (2160p)</option>
+                <option value="1440p">1440p</option>
+                <option value="1080p">1080p</option>
+                <option value="720p">720p</option>
+                <option value="480p">480p</option>
+                <option value="360p">360p</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="common.output">Output Directory</label>
+              <div class="file-row">
+                <input type="text" id="split-output" readonly placeholder="Select output folder">
+                <button class="btn btn-secondary" onclick="selectOutput('split-output')" data-i18n="common.browse">Browse</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="splitVideo()" data-i18n="split.btn">Split</button>
+          </div>
+
+          <div class="agg-section" style="margin-top:24px;">
+            <div class="agg-section-title" data-i18n="split.audioSection">Audio Overlay / Replace</div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="compress.select">Select Video</label>
+              <div class="file-row">
+                <input type="text" id="split-audio-video-file" readonly placeholder="No video selected">
+                <button class="btn btn-secondary" onclick="selectFile('split-audio-video-file', 'selectVideoFile')" data-i18n="common.browse">Browse</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="split.audioFile">Audio File</label>
+              <div class="file-row">
+                <input type="text" id="split-audio-file" readonly placeholder="No audio selected">
+                <button class="btn btn-secondary" onclick="selectAudioForSplit()" data-i18n="common.browse">Browse</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="split.audioMode">Audio Mode</label>
+              <select id="split-audio-mode">
+                <option value="replace" data-i18n="split.replace">Replace audio track</option>
+                <option value="overlay" data-i18n="split.overlay">Overlay audio</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="split.startOffset">Start offset (seconds)</label>
+              <input type="number" id="split-audio-offset" min="0" value="0" style="width:130px;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="split.audioSegmentStart">Audio segment start (sec)</label>
+              <input type="number" id="split-audio-segment-start" min="0" value="0" style="width:130px;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="split.audioSegmentDuration">Audio segment length (sec)</label>
+              <input type="number" id="split-audio-segment-duration" min="0" value="0" style="width:130px;">
+              <span class="form-hint" data-i18n="split.audioSegmentHint">0 = full file</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+              <select id="split-audio-resolution">
+                <option value="original" selected data-i18n="common.resOriginal">Original</option>
+                <option value="2160p">4K (2160p)</option>
+                <option value="1440p">1440p</option>
+                <option value="1080p">1080p</option>
+                <option value="720p">720p</option>
+                <option value="480p">480p</option>
+                <option value="360p">360p</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="common.output">Output Directory</label>
+              <div class="file-row">
+                <input type="text" id="split-audio-output" readonly placeholder="Select output folder">
+                <button class="btn btn-secondary" onclick="selectOutput('split-audio-output')" data-i18n="common.browse">Browse</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="processAudioOverlay()" data-i18n="split.btnAudio">Process Audio</button>
+          </div>
+        </div>
+
+        <div id="trim" class="panel">
+          <h2 class="panel-title" data-i18n="trim.title">Trim Media</h2>
+          <p class="panel-desc" data-i18n="trim.desc">Cut a portion of video or audio by timecodes</p>
+          <div class="form-group">
+            <label class="form-label" data-i18n="trim.selectFile">Select File</label>
+            <div class="file-row">
+              <input type="text" id="trim-file" readonly placeholder="No file selected">
+              <button class="btn btn-secondary" onclick="selectFile('trim-file', 'selectVideoFile')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="trim.type">Type</label>
+            <select id="trim-type">
+              <option value="video" data-i18n="trim.video">Video</option>
+              <option value="audio" data-i18n="trim.audio">Audio</option>
+            </select>
+          </div>
+          <div class="timecode-row">
+            <div class="form-group">
+              <label class="form-label" data-i18n="trim.start">Start Time (HH:MM:SS)</label>
+              <input type="text" id="trim-start" placeholder="00:00:00" value="00:00:00">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="trim.end">End Time (HH:MM:SS)</label>
+              <input type="text" id="trim-end" placeholder="00:00:10" value="00:00:10">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+            <select id="trim-resolution">
+              <option value="original" selected data-i18n="common.resOriginal">Original</option>
+              <option value="2160p">4K (2160p)</option>
+              <option value="1440p">1440p</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+              <option value="480p">480p</option>
+              <option value="360p">360p</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.output">Output Directory</label>
+            <div class="file-row">
+              <input type="text" id="trim-output" readonly placeholder="Select output folder">
+              <button class="btn btn-secondary" onclick="selectOutput('trim-output')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="trimMedia()" data-i18n="trim.btn">Trim</button>
+        </div>
+
+        <div id="convert" class="panel">
+          <h2 class="panel-title" data-i18n="convert.title">Convert Format</h2>
+          <p class="panel-desc" data-i18n="convert.desc">Convert video to different format or codec</p>
+          <div class="form-group">
+            <label class="form-label" data-i18n="compress.select">Select Video</label>
+            <div id="convert-file-row" class="file-row">
+              <input type="text" id="convert-file" readonly placeholder="No file selected">
+              <button class="btn btn-secondary" onclick="selectFile('convert-file', 'selectVideoFile')" data-i18n="common.browse">Browse</button>
+            </div>
+            <label class="agg-check" style="margin-top:8px;">
+              <input type="checkbox" id="convert-batch-mode" onchange="toggleConvertBatch()">
+              <span data-i18n="compress.batchMode">Process entire folder</span>
+            </label>
+            <div id="convert-batch-folder" class="file-row" style="margin-top:8px;display:none;">
+              <input type="text" id="convert-folder" readonly placeholder="Select input folder">
+              <button class="btn btn-secondary" onclick="selectConvertFolder()" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="convert.format">Output Format</label>
+            <select id="convert-format" onchange="updateConvertCodec()">
+              <option value="mp4">MP4</option>
+              <option value="avi">AVI</option>
+              <option value="mov">MOV</option>
+              <option value="mkv">MKV</option>
+              <option value="webm">WebM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="convert.codec">Video Codec</label>
+            <select id="convert-codec">
+              <option value="h264">H.264 (libx264)</option>
+              <option value="h265">H.265 / HEVC (libx265)</option>
+              <option value="vp9">VP9 (libvpx-vp9)</option>
+              <option value="copy">Copy original (fast)</option>
+            </select>
+            <span id="convert-codec-notice" style="display:none;font-size:11px;color:#999;margin-top:4px;">WebM использует только VP9</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="compress.quality">Quality</label>
+            <select id="convert-quality">
+              <option value="high" data-i18n="compress.qHigh">High (Better quality)</option>
+              <option value="medium" selected data-i18n="compress.qMid">Medium (Balanced)</option>
+              <option value="low" data-i18n="compress.qLow">Low (Smaller size)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+            <select id="convert-resolution">
+              <option value="original" selected data-i18n="common.resOriginal">Original</option>
+              <option value="2160p">4K (2160p)</option>
+              <option value="1440p">1440p</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+              <option value="480p">480p</option>
+              <option value="360p">360p</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.output">Output Directory</label>
+            <div class="file-row">
+              <input type="text" id="convert-output" readonly placeholder="Select output folder">
+              <button class="btn btn-secondary" onclick="selectOutput('convert-output')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="convertMedia()" data-i18n="convert.btn">Convert</button>
+        </div>
+
+        <div id="merge" class="panel">
+          <h2 class="panel-title" data-i18n="merge.title">Merge Videos</h2>
+          <p class="panel-desc" data-i18n="merge.desc">Concatenate multiple video files into one</p>
+          <div class="form-group">
+            <label class="form-label" data-i18n="merge.select">Select Videos</label>
+            <div class="file-row">
+              <input type="text" id="merge-files" readonly placeholder="No files selected">
+              <button class="btn btn-secondary" onclick="selectMergeFiles()" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <div class="form-group" id="merge-file-list" style="display:none;">
+            <label class="form-label" data-i18n="merge.fileList">Selected files</label>
+            <div class="merge-list" id="merge-list-container"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="merge.outputName">Output filename</label>
+            <input type="text" id="merge-output-name" placeholder="merged_video" value="merged_video">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Output Format</label>
+            <select id="merge-format">
+              <option value="auto">Auto (from first file)</option>
+              <option value="mp4">MP4</option>
+              <option value="mkv">MKV</option>
+              <option value="mov">MOV</option>
+              <option value="avi">AVI</option>
+              <option value="webm">WebM</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.resolution">Output Resolution</label>
+            <select id="merge-resolution">
+              <option value="original" selected data-i18n="common.resOriginal">Original</option>
+              <option value="2160p">4K (2160p)</option>
+              <option value="1440p">1440p</option>
+              <option value="1080p">1080p</option>
+              <option value="720p">720p</option>
+              <option value="480p">480p</option>
+              <option value="360p">360p</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="common.output">Output Directory</label>
+            <div class="file-row">
+              <input type="text" id="merge-output" readonly placeholder="Select output folder">
+              <button class="btn btn-secondary" onclick="selectOutput('merge-output')" data-i18n="common.browse">Browse</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="mergeVideos()" data-i18n="merge.btn">Merge</button>
+        </div>
+
+        <div id="donate" class="panel">
+          <h2 class="panel-title" data-i18n="donate.title">Support Development</h2>
+          <p class="panel-desc" data-i18n="donate.desc">If you find Vexa useful, consider supporting the project</p>
+
+          <div class="donate-section">
+            <div class="dev-section">
+              <img class="dev-logo" src="../assets/LOGOwhite.png" alt="Developer" id="devLogo">
+              <div class="dev-info">
+                <h3 data-i18n="donate.devName">Vexa Developer</h3>
+                <p data-i18n="donate.devDesc">Passionate about building useful tools. Your support keeps this project alive and improving.</p>
+              </div>
+            </div>
+
+            <div class="donate-methods">
+
+              <div class="donate-method">
+                <div class="donate-method-header">
+                  <span class="donate-method-name">Telegram</span>
+                </div>
+                <div class="donate-address">
+                  <a href="https://t.me/kolrnhub" target="_blank" class="btn btn-secondary donate-link" rel="noopener noreferrer">Telegram / @kolrnhub</a>
+                </div>
+              </div>
+
+              <div class="donate-method">
+                <div class="donate-method-header">
+                  <span class="donate-method-name" data-i18n="donate.donation">Donation</span>
+                </div>
+                <div class="donate-address">
+                  <a href="https://sup.kolrn.workers.dev/" target="_blank" class="btn btn-primary donate-link" rel="noopener noreferrer">&#9829; Support the project</a>
+                </div>
+              </div>
+
+              <div class="donate-method">
+                <div class="donate-method-header">
+                  <span class="donate-method-name" data-i18n="donate.email">Email</span>
+                </div>
+                <div class="donate-address">
+                  <a href="mailto:kolsupportit@gmail.com" class="btn btn-secondary donate-link">kolsupportit@gmail.com</a>
+                  <button class="btn btn-copy" onclick="copyAddress(this, 'kolsupportit@gmail.com')" data-i18n="donate.copy">Copy</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="donate-footer">
+              <p data-i18n="donate.thankyou">Thank you for your support! <span class="heart">&#9829;</span></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="progress-section" id="progress-section">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-info">
+          <span class="progress-percent" id="progress-text">0%</span>
+          <span class="progress-status" id="status-text" data-i18n="common.processing">Processing...</span>
+        </div>
+        <button class="btn btn-cancel" id="cancelBtn" onclick="cancelCurrentTask()" data-i18n="common.cancel" style="display:none;">Cancel</button>
+      </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
